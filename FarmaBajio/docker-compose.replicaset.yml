@@ -1,0 +1,34 @@
+name: farmabajio-replica
+
+services:
+  mongo1:
+    image: mongo:8.0
+    container_name: mongo1
+    hostname: mongo1
+    command: ["mongod", "--replSet", "rsFarmaBajio", "--bind_ip_all"]
+    volumes:
+      - mongo1-data:/data/db
+      - ./scripts:/scripts:ro
+
+  mongo2:
+    image: mongo:8.0
+    container_name: mongo2
+    hostname: mongo2
+    command: ["mongod", "--replSet", "rsFarmaBajio", "--bind_ip_all"]
+    volumes:
+      - mongo2-data:/data/db
+      - ./scripts:/scripts:ro
+
+  mongo3:
+    image: mongo:8.0
+    container_name: mongo3
+    hostname: mongo3
+    command: ["mongod", "--replSet", "rsFarmaBajio", "--bind_ip_all"]
+    volumes:
+      - mongo3-data:/data/db
+      - ./scripts:/scripts:ro
+
+volumes:
+  mongo1-data:
+  mongo2-data:
+  mongo3-data:
